@@ -1,3 +1,6 @@
 <Solution>
   <Project Path="AdventureWorks.Api/AdventureWorks.Api.csproj" />
+  <Project Path="AdventureWorks.Application/AdventureWorks.Application.csproj" Id="edfd9061-076b-4714-a62e-849b2427bbbe" />
+  <Project Path="AdventureWorks.Domain/AdventureWorks.Domain.csproj" Id="af465333-aeba-4a08-9282-db162bf0a384" />
+  <Project Path="AdventureWorks.Infrastructure/AdventureWorks.Infrastructure.csproj" Id="98ef273c-837b-4f00-9888-a0429302f5bf" />
 </Solution>
