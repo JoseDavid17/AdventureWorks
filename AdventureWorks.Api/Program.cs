@@ -12,12 +12,12 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-var connectionString = builder.Configuration.GetConnectionString("ConexionSQLSERVER") ?? throw new InvalidOperationException(
-    "Falta configurar la cadena de conexión 'ConexionSQLSERVER'.");
+var connectionString = builder.Configuration.GetConnectionString("ConexionSQLSERVER");
 
 builder.Services.AddDbContext<AdventureWorksScaffoldedDbContext>(options => options.UseSqlServer(connectionString));
 
 builder.Services.AddScoped<IProductReader, EfProductReader>();
+builder.Services.AddScoped<IProductWriter, EfProductWriter>();
 
 builder.Services.AddMediatR(config => config.RegisterServicesFromAssemblyContaining<GetProductByIdQuery>());
 

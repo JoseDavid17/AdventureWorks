@@ -1,8 +1,4 @@
 ﻿using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using AdventureWorks.Application.Products;
 
 namespace AdventureWorks.Application.Products.Queries.GetProductById;
 
