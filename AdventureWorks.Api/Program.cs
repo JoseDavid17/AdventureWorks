@@ -19,7 +19,8 @@ builder.Services.AddDbContext<AdventureWorksScaffoldedDbContext>(options => opti
 builder.Services.AddScoped<IProductReader, EfProductReader>();
 builder.Services.AddScoped<IProductWriter, EfProductWriter>();
 
-builder.Services.AddMediatR(config => config.RegisterServicesFromAssemblyContaining<GetProductByIdQuery>());
+builder.Services.AddMediatR(cfg =>
+    cfg.RegisterServicesFromAssembly(typeof(GetProductByIdQuery).Assembly));
 
 var app = builder.Build();
 
