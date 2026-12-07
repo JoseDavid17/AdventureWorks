@@ -189,6 +189,7 @@ public partial class AdventureWorksScaffoldedDbContext : DbContext
     public virtual DbSet<WorkOrder> WorkOrders { get; set; }
 
     public virtual DbSet<WorkOrderRouting> WorkOrderRoutings { get; set; }
+    public virtual DbSet<IdempotencyKey> IdempotencyKeys { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -236,6 +237,14 @@ public partial class AdventureWorksScaffoldedDbContext : DbContext
             entity.HasOne(d => d.StateProvince).WithMany(p => p.Addresses)
                 .HasForeignKey(d => d.StateProvinceId)
                 .OnDelete(DeleteBehavior.ClientSetNull);
+        });
+
+        modelBuilder.Entity<IdempotencyKey>(entity =>
+        {
+            entity.ToTable("IdempotencyKeys", "dbo");
+            entity.HasKey(e => e.Id);
+            entity.HasIndex(e => e.Key).IsUnique(); 
+            entity.Property(e => e.Key).HasMaxLength(100).IsRequired();
         });
 
         modelBuilder.Entity<AddressType>(entity =>

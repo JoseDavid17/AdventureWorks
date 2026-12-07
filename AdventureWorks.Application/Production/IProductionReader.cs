@@ -7,7 +7,7 @@ using AdventureWorks.Application.Products.Queries.GetProductsWithCategory;
 
 namespace AdventureWorks.Application.Products
 {
-    public interface IProductReader
+    public interface IProductionReader
     {
         Task<ProductDto?> FindByIdAsync(int id, CancellationToken cancellationToken);
         Task<IReadOnlyList<ProductListItemDto>> ListAsync(CancellationToken cancellationToken);

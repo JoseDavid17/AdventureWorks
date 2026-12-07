@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AdventureWorks.Infrastructure.Products;
 
-public sealed class EfProductReader(AdventureWorksScaffoldedDbContext _context) : IProductReader
+public sealed class EfProductionReader(AdventureWorksScaffoldedDbContext _context) : IProductionReader
 {
     public Task<ProductDto?> FindByIdAsync(int id, CancellationToken cancellationToken)
     {

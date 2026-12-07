@@ -1,7 +1,9 @@
+using AdventureWorks.Application.Common.Interfaces;
 using AdventureWorks.Application.Products;
 using AdventureWorks.Application.Products.Queries.GetProductById;
 using AdventureWorks.Infrastructure.Persistence;
 using AdventureWorks.Infrastructure.Products;
+using AdventureWorks.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,8 +18,9 @@ var connectionString = builder.Configuration.GetConnectionString("ConexionSQLSER
 
 builder.Services.AddDbContext<AdventureWorksScaffoldedDbContext>(options => options.UseSqlServer(connectionString));
 
-builder.Services.AddScoped<IProductReader, EfProductReader>();
-builder.Services.AddScoped<IProductWriter, EfProductWriter>();
+builder.Services.AddScoped<IProductionReader, EfProductionReader>();
+builder.Services.AddScoped<IProductionWriter, EfProductionWriter>();
+builder.Services.AddScoped<IIdempotencyService, EfIdempotencyService>();
 
 builder.Services.AddMediatR(cfg =>
     cfg.RegisterServicesFromAssembly(typeof(GetProductByIdQuery).Assembly));

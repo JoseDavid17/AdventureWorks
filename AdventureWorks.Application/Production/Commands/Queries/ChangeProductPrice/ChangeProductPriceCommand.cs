@@ -12,7 +12,7 @@ public enum ChangeProductPriceResult
     NotFound
 }
 
-public sealed class ChangeProductPriceHandler(IProductWriter productWriter) : IRequestHandler<ChangeProductPriceCommand, ChangeProductPriceResult>
+public sealed class ChangeProductPriceHandler(IProductionWriter productWriter) : IRequestHandler<ChangeProductPriceCommand, ChangeProductPriceResult>
 {
     public async Task<ChangeProductPriceResult> Handle(ChangeProductPriceCommand request, CancellationToken cancellationToken)
     {

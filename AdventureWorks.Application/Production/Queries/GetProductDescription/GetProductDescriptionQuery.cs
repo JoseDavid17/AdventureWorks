@@ -6,7 +6,7 @@ public sealed record ProductDescriptionDto(int ProductDescriptionId, string Desc
 
 public sealed record GetProductDescriptionQuery() : IRequest<IReadOnlyList<ProductDescriptionDto>>;
 
-public sealed class GetProductDescriptionQueryHandler(IProductReader productDescription) : IRequestHandler<GetProductDescriptionQuery, IReadOnlyList<ProductDescriptionDto>>
+public sealed class GetProductDescriptionQueryHandler(IProductionReader productDescription) : IRequestHandler<GetProductDescriptionQuery, IReadOnlyList<ProductDescriptionDto>>
 {
     public Task<IReadOnlyList<ProductDescriptionDto>> Handle(GetProductDescriptionQuery request, CancellationToken cancellationToken)
     {

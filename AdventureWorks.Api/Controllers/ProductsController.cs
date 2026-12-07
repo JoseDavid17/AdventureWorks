@@ -1,4 +1,7 @@
-﻿using AdventureWorks.Api.Contracts.Products;
+﻿using AdventureWorks.Api.Contracts.Production;
+using AdventureWorks.Api.Contracts.Products;
+using AdventureWorks.Api.Filters;
+using AdventureWorks.Application.Production.Commands.AdjustInventory;
 using AdventureWorks.Application.Products.Commands.ChangeProductPrice;
 using AdventureWorks.Application.Products.Queries.GetProductById;
 using AdventureWorks.Application.Products.Queries.GetProductDescription;
@@ -87,6 +90,23 @@ namespace AdventureWorks.Api.Controllers
             var result = await sender.Send(new GetProductDescriptionQuery(), cancellationToken);
 
             return Ok(result);
+        }
+
+        [HttpPost("{id:int}/inventory/adjust")]
+        [Idempotent] 
+        public async Task<IActionResult> AdjustInventory(int id, [FromBody] AdjustInventoryRequest request, CancellationToken cancellationToken)
+        {
+            var command = new AdjustInventoryCommand(id, request.LocationId, request.QuantityAdjustment);
+
+            var result = await sender.Send(command, cancellationToken);
+
+            return result switch
+            {
+                AdjustInventoryResult.Success => Ok(new { message = "Inventario ajustado correctamente." }),
+                AdjustInventoryResult.NotFound => NotFound(new { message = "El producto o la ubicación no existen en el inventario." }),
+                AdjustInventoryResult.InsufficientStock => BadRequest(new { message = "El ajuste dejaría el stock en valores negativos." }),
+                _ => BadRequest()
+            };
         }
     }
 }
