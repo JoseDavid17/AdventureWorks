@@ -1,14 +1,16 @@
 ﻿using AdventureWorks.Api.Contracts.Production;
 using AdventureWorks.Api.Contracts.Products;
 using AdventureWorks.Api.Filters;
+using AdventureWorks.Application.Common.Models;
 using AdventureWorks.Application.Production.Commands.AdjustInventory;
-using AdventureWorks.Application.Products.Commands.ChangeProductPrice;
-using AdventureWorks.Application.Products.Queries.GetProductById;
-using AdventureWorks.Application.Products.Queries.GetProductDescription;
-using AdventureWorks.Application.Products.Queries.GetProductInventory;
-using AdventureWorks.Application.Products.Queries.GetProducts;
-using AdventureWorks.Application.Products.Queries.GetProductsWithCategory;
-using AdventureWorks.Infrastructure.Persistence.Entities;
+using AdventureWorks.Application.Production.Commands.ChangeProductPrice;
+using AdventureWorks.Application.Production.Queries.GetProductById;
+using AdventureWorks.Application.Production.Queries.GetProductDescription;
+using AdventureWorks.Application.Production.Queries.GetProductInventory;
+using AdventureWorks.Application.Production.Queries.GetProductInventoryDetail;
+using AdventureWorks.Application.Production.Queries.GetProductReview;
+using AdventureWorks.Application.Production.Queries.GetProducts;
+using AdventureWorks.Application.Production.Queries.GetProductsWithCategory;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -36,17 +38,20 @@ namespace AdventureWorks.Api.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IReadOnlyList<ProductDto>>> GetProducts(CancellationToken cancellationToken)
+        public async Task<ActionResult<PagedResponse<ProductListItemDto>>> GetProducts([FromQuery] int? lastSeenId, [FromQuery] int pageSize = 20, CancellationToken cancellationToken = default)
         {
-            var products = await sender.Send(new GetProductsQuery(), cancellationToken);
-            return Ok(products);
+            var query = new GetProductsQuery(lastSeenId, pageSize);
+            var result = await sender.Send(query, cancellationToken);
+
+            return Ok(result);
         }
 
         [HttpGet("with-category")]
 
-        public async Task<ActionResult<IReadOnlyList<ProductsWithCategoryDTO>>> GetProductsWithCategory(CancellationToken cancellation)
+        public async Task<ActionResult<PagedResponse<ProductsWithCategoryDTO>>> GetProductsWithCategory([FromQuery] int? lastSeenId, [FromQuery] int pageSize = 20,CancellationToken cancellation=default)
         {
-            var productsWithCategory = await sender.Send(new GetProductsWithCategoryQuery(), cancellation);
+            var query = new GetProductsWithCategoryQuery(lastSeenId, pageSize);
+            var productsWithCategory = await sender.Send(query, cancellation);
 
             return Ok(productsWithCategory);
         }
@@ -85,9 +90,11 @@ namespace AdventureWorks.Api.Controllers
 
         [HttpGet("product-description")]
 
-        public async Task<ActionResult<IReadOnlyList<ProductDescriptionDto>>> GetDescription(CancellationToken cancellationToken)
+        public async Task<ActionResult<PagedResponse<ProductDescriptionDto>>> GetDescription([FromQuery] int? lastSeenId, [FromQuery] int pageSize = 20,CancellationToken cancellationToken = default)
         {
-            var result = await sender.Send(new GetProductDescriptionQuery(), cancellationToken);
+            var query = new GetProductDescriptionQuery(lastSeenId, pageSize);
+
+            var result = await sender.Send(query, cancellationToken);
 
             return Ok(result);
         }
@@ -107,6 +114,28 @@ namespace AdventureWorks.Api.Controllers
                 AdjustInventoryResult.InsufficientStock => BadRequest(new { message = "El ajuste dejaría el stock en valores negativos." }),
                 _ => BadRequest()
             };
+        }
+
+        [HttpGet("inventory-products")]
+
+        public async Task<ActionResult<PagedResponse<ProductNameInventoryDTO>>> GetProductInventory([FromQuery] int? lastSeenId, [FromQuery] int pageSize = 20,CancellationToken cancelationToken = default)
+        {
+            var query = new GetProductNameInventoryQuery(lastSeenId, pageSize);
+
+            var result = await sender.Send(query, cancelationToken);
+
+            return Ok(result);
+        }
+
+        [HttpGet("product-review")]
+
+        public async Task<ActionResult<PagedResponse<ProductReviewDto>>> GetProductReview([FromQuery] int? lastSeenId, [FromQuery] int pageSize = 20, CancellationToken cancelationToken = default)
+        {
+            var query = new GetProductReviewQuery(lastSeenId, pageSize);
+
+            var result = await sender.Send(query, cancelationToken);
+
+            return Ok(result);
         }
     }
 }

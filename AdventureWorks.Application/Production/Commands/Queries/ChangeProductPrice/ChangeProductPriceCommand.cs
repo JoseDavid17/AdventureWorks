@@ -1,7 +1,7 @@
 ﻿using AdventureWorks.Domain;
 using MediatR;
 
-namespace AdventureWorks.Application.Products.Commands.ChangeProductPrice;
+namespace AdventureWorks.Application.Production.Commands.ChangeProductPrice;
 
 public sealed record ChangeProductPriceCommand(int ProductId, decimal NewPrice) : IRequest<ChangeProductPriceResult>;
 

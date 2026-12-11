@@ -1,6 +1,6 @@
 ﻿using MediatR;
 
-namespace AdventureWorks.Application.Products.Queries.GetProductById;
+namespace AdventureWorks.Application.Production.Queries.GetProductById;
 
 public sealed record ProductDto(int Id, string Name);
 

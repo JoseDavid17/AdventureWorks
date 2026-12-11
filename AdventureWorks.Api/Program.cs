@@ -1,8 +1,8 @@
 using AdventureWorks.Application.Common.Interfaces;
-using AdventureWorks.Application.Products;
-using AdventureWorks.Application.Products.Queries.GetProductById;
+using AdventureWorks.Application.Production;
+using AdventureWorks.Application.Production.Queries.GetProductById;
 using AdventureWorks.Infrastructure.Persistence;
-using AdventureWorks.Infrastructure.Products;
+using AdventureWorks.Infrastructure.Production;
 using AdventureWorks.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 

@@ -1,6 +1,6 @@
 ﻿using MediatR;
 
-namespace AdventureWorks.Application.Products.Queries.GetProductInventory;
+namespace AdventureWorks.Application.Production.Queries.GetProductInventory;
 
 public sealed record ProductInventoryItemDto(short LocationId,string LocationName,string Shelf, byte Bin,short Quantity);
 public sealed record GetProductInventoryQuery(int ProductId): IRequest<IReadOnlyList<ProductInventoryItemDto>?>;

@@ -1,4 +1,4 @@
-﻿namespace AdventureWorks.Application.Products;
+﻿namespace AdventureWorks.Application.Production;
 
 public interface IProductionWriter
 {

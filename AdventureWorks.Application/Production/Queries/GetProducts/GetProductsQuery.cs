@@ -1,15 +1,20 @@
 ﻿
+using AdventureWorks.Application.Common.Models;
 using MediatR;
 
-namespace AdventureWorks.Application.Products.Queries.GetProducts
+namespace AdventureWorks.Application.Production.Queries.GetProducts
 {
-    public sealed record GetProductsQuery : IRequest<IReadOnlyList<ProductListItemDto>>;
+    public sealed record GetProductsQuery(int? LastSeenId = null, int PageSize = 20) : IRequest<PagedResponse<ProductListItemDto>>;
 
-    public sealed class GetProductsHandler(IProductionReader productReader) : IRequestHandler<GetProductsQuery, IReadOnlyList<ProductListItemDto>>
+
+    public sealed class GetProductsQueryHandler(IProductionReader productionReader) : IRequestHandler<GetProductsQuery, PagedResponse<ProductListItemDto>>
     {
-        public Task<IReadOnlyList<ProductListItemDto>> Handle(GetProductsQuery request, CancellationToken cancellationToken)
+        public async Task<PagedResponse<ProductListItemDto>> Handle(GetProductsQuery request, CancellationToken cancellationToken)
         {
-            return productReader.ListAsync(cancellationToken);
+            return await productionReader.GetProductsAsync(
+                request.LastSeenId,
+                request.PageSize,
+                cancellationToken);
         }
     }
 }

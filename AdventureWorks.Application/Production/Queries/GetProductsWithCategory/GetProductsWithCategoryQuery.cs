@@ -1,12 +1,13 @@
-﻿using MediatR;
-namespace AdventureWorks.Application.Products.Queries.GetProductsWithCategory;
+﻿using AdventureWorks.Application.Common.Models;
+using MediatR;
+namespace AdventureWorks.Application.Production.Queries.GetProductsWithCategory;
 
-public sealed record GetProductsWithCategoryQuery : IRequest<IReadOnlyList<ProductsWithCategoryDTO>>;
+public sealed record GetProductsWithCategoryQuery(int? LastSeenId = null, int PageSize = 20) : IRequest<PagedResponse<ProductsWithCategoryDTO>>;
 
-public sealed class GetProductsWithCategoryHandler(IProductionReader productwithCategoryReader) : IRequestHandler<GetProductsWithCategoryQuery, IReadOnlyList< ProductsWithCategoryDTO>>
+public sealed class GetProductsWithCategoryHandler(IProductionReader productwithCategoryReader) : IRequestHandler<GetProductsWithCategoryQuery, PagedResponse< ProductsWithCategoryDTO>>
 {
-    public Task<IReadOnlyList<ProductsWithCategoryDTO>> Handle(GetProductsWithCategoryQuery request,CancellationToken cancellationToken)
+    public async Task<PagedResponse<ProductsWithCategoryDTO>> Handle(GetProductsWithCategoryQuery request,CancellationToken cancellationToken)
     {
-        return productwithCategoryReader.ListWithCategoryAsync(cancellationToken);
+        return await productwithCategoryReader.ListWithCategoryAsync(request.LastSeenId, request.PageSize,cancellationToken);
     }
 }

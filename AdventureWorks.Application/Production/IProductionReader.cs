@@ -1,18 +1,24 @@
-﻿using AdventureWorks.Application.Products.Queries.GetProductById;
-using AdventureWorks.Application.Products.Queries.GetProductDescription;
-using AdventureWorks.Application.Products.Queries.GetProductInventory;
-using AdventureWorks.Application.Products.Queries.GetProducts;
-using AdventureWorks.Application.Products.Queries.GetProductsWithCategory;
+﻿using AdventureWorks.Application.Common.Models;
+using AdventureWorks.Application.Production.Queries.GetProductById;
+using AdventureWorks.Application.Production.Queries.GetProductDescription;
+using AdventureWorks.Application.Production.Queries.GetProductInventory;
+using AdventureWorks.Application.Production.Queries.GetProductInventoryDetail;
+using AdventureWorks.Application.Production.Queries.GetProductReview;
+using AdventureWorks.Application.Production.Queries.GetProducts;
+using AdventureWorks.Application.Production.Queries.GetProductsWithCategory;
 
 
-namespace AdventureWorks.Application.Products
+namespace AdventureWorks.Application.Production
 {
     public interface IProductionReader
     {
         Task<ProductDto?> FindByIdAsync(int id, CancellationToken cancellationToken);
-        Task<IReadOnlyList<ProductListItemDto>> ListAsync(CancellationToken cancellationToken);
-        Task<IReadOnlyList<ProductsWithCategoryDTO>> ListWithCategoryAsync(CancellationToken cancellationToken);
+        Task<PagedResponse<ProductListItemDto>> GetProductsAsync(int? lastSeenId, int pageSize, CancellationToken cancellationToken);
+        Task<PagedResponse<ProductsWithCategoryDTO>> ListWithCategoryAsync(int? lastSeenId, int pageSize, CancellationToken cancellationToken);
         Task<IReadOnlyList<ProductInventoryItemDto>?> GetInventoryByProductIdAsync(int productId, CancellationToken cancellationToken);
-        Task<IReadOnlyList<ProductDescriptionDto>> GetProductDescriptionAsync(CancellationToken cancellationToken);
+        Task<PagedResponse<ProductDescriptionDto>> GetProductDescriptionAsync(int? lastSeenId, int pageSize, CancellationToken cancellationToken);
+        Task<PagedResponse<ProductNameInventoryDTO>> GetProductInventory(int? lastSeenId, int pageSize, CancellationToken cancellationToken);
+        Task<PagedResponse<ProductReviewDto>> GetProductReview(int? lastSeenId, int pageSize, CancellationToken cancellationToken);
+
     }
 }

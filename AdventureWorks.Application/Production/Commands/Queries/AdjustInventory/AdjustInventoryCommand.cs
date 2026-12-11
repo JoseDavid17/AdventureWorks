@@ -1,5 +1,4 @@
-﻿using AdventureWorks.Application.Products;
-using MediatR;
+﻿using MediatR;
 
 namespace AdventureWorks.Application.Production.Commands.AdjustInventory;
 

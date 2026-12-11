@@ -1,8 +1,8 @@
-﻿using AdventureWorks.Application.Products;
+﻿using AdventureWorks.Application.Production;
 using AdventureWorks.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
-namespace AdventureWorks.Infrastructure.Products;
+namespace AdventureWorks.Infrastructure.Production;
 
 public sealed class EfProductionWriter(AdventureWorksScaffoldedDbContext context) : IProductionWriter
 {
